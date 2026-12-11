@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoMedia YouTube Publisher</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Primary navigation">
+      <a class="brand" href="./index.html">AutoMedia YouTube Publisher</a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>AutoMedia YouTube Publisher</h1>
+      <p>
+        A local-first research, documentary video production, and human-approved YouTube publishing tool.
+        AutoMedia prepares verified educational scripts, renders videos locally, and uploads approved
+        packages directly to the creator's own YouTube channel using the official YouTube Data API v3.
+      </p>
+      <a class="btn" href="./privacy.html">Read Privacy Policy</a>
+    </section>
+
+    <section class="grid" aria-label="Core capabilities">
+      <article class="card">
+        <h2>Local-First Production</h2>
+        <p>
+          Research verification, narration, captioning, and video rendering run locally on the creator's
+          workstation before any publishing step is queued.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Human-Gated Publishing</h2>
+        <p>
+          Uploads default to <code>private</code> visibility. Explicit creator approval is required
+          before uploading, and separate approval is required before public release or scheduling.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Official YouTube APIs</h2>
+        <p>
+          Uses Google OAuth 2.0 (Desktop application flow) to upload videos, captions, and optional
+          thumbnails, verify upload processing, and read channel performance analytics.
+        </p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>YouTube Integration Overview</h2>
+      <p>
+        AutoMedia YouTube Publisher requests only the YouTube permissions required to manage the
+        authenticated creator's own uploads and view video performance:
+      </p>
+      <ul>
+        <li><code>youtube.upload</code> &mdash; Upload approved video files and metadata via resumable upload.</li>
+        <li><code>youtube.readonly</code> &mdash; Verify channel identity and check video processing status.</li>
+        <li><code>youtube.force-ssl</code> &mdash; Upload synchronized caption tracks to uploaded videos.</li>
+        <li><code>yt-analytics.readonly</code> &mdash; Retrieve read-only views, watch time, retention, and traffic-source metrics.</li>
+      </ul>
+      <p>
+        For full details on data handling, local storage, and revoking access, see the
+        <a href="./privacy.html">AutoMedia Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Contact</h2>
+      <p>
+        Developer / Operator: <strong>akhil9808</strong><br>
+        Support &amp; Privacy Inquiries: <a href="mailto:akhil9808@gmail.com">akhil9808@gmail.com</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    AutoMedia YouTube Publisher &middot; <a href="./privacy.html">Privacy Policy</a> &middot;
+    <a href="mailto:akhil9808@gmail.com">akhil9808@gmail.com</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — AutoMedia YouTube Publisher</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Primary navigation">
+      <a class="brand" href="./index.html">AutoMedia YouTube Publisher</a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Privacy Policy</h1>
+      <p>
+        Effective Date: December 11, 2026 &middot; Application: <strong>AutoMedia YouTube Publisher</strong>
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>1. Overview</h2>
+      <p>
+        AutoMedia YouTube Publisher is a local desktop production and publishing application operated by
+        the channel creator on their own workstation. This Privacy Policy describes exactly what Google
+        account and YouTube data the application accesses, how it is used and stored locally, and how
+        you can revoke access or delete stored data.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>2. Google Account Information &amp; YouTube Permissions Requested</h2>
+      <p>
+        Authentication uses Google OAuth 2.0 (Installed/Desktop application flow). The application
+        requests the following four YouTube scopes:
+      </p>
+      <ul>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.readonly</code> &mdash; Used to verify the
+          authenticated YouTube channel ID and title (<code>channels.list(mine=True)</code>) and to
+          check upload processing status and public statistics (<code>videos.list</code>).
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.upload</code> &mdash; Used to upload
+          creator-approved videos (<code>videos.insert</code>) with title, description, tags,
+          category, language, and privacy setting (defaulting to <code>private</code>), as well as
+          optional thumbnails (<code>thumbnails.set</code>).
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.force-ssl</code> &mdash; Used to upload
+          synchronized SRT caption tracks (<code>captions.insert</code> / <code>captions.list</code>)
+          for videos uploaded by the creator.
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/yt-analytics.readonly</code> &mdash; Used to read
+          video performance metrics (views, estimated minutes watched, average view duration,
+          average percentage viewed, likes, comments, subscribers gained, and traffic source types)
+          via the YouTube Analytics API v2.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>3. How Information Is Used</h2>
+      <ul>
+        <li>Confirming uploads target the creator's intended YouTube channel before uploading.</li>
+        <li>Executing resumable video, caption, and thumbnail uploads for QA-passed packages approved by the creator.</li>
+        <li>Preventing duplicate uploads and verifying post-upload processing status.</li>
+        <li>Recording video performance metrics locally to improve future topic selection and production pacing.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>4. Local Storage &amp; Credential Handling</h2>
+      <p>
+        AutoMedia does not operate a remote backend server or multi-user cloud database. All application
+        data is stored locally on the operator's machine:
+      </p>
+      <ul>
+        <li>
+          <strong>OAuth Credentials:</strong> Client configuration and OAuth tokens (access token and
+          refresh token) are stored locally in <code>config/credentials/token.json</code> (excluded
+          from version control) using atomic file replacement so refresh tokens are not dropped during
+          token refresh. Tokens and client secrets are never printed to application logs.
+        </li>
+        <li>
+          <strong>Publishing State &amp; Metadata:</strong> Video IDs, URLs, channel ID/title,
+          metadata, upload progress, and audit records are stored locally in SQLite
+          (<code>data/state/publishing.db</code>), JSON history
+          (<code>data/state/publish_history.json</code>), and local logs
+          (<code>logs/publishing_audit.log</code>).
+        </li>
+        <li>
+          <strong>Analytics Records:</strong> Retrieved YouTube Analytics metrics are stored locally
+          in AutoMedia's learning store to evaluate production quality trends.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>5. Third-Party Services &amp; Data Sharing</h2>
+      <p>
+        AutoMedia communicates directly from the local machine to Google's official OAuth 2.0, YouTube
+        Data API v3, and YouTube Analytics API v2 endpoints. Google user data and OAuth tokens are
+        <strong>not</strong> sold, shared with advertisers, or transmitted to third-party cloud AI or
+        analytics brokers.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>6. Retention, Revocation &amp; Deletion</h2>
+      <ul>
+        <li>
+          <strong>Revoking Google Access:</strong> You can revoke AutoMedia's access at any time from
+          your Google Account permissions page at
+          <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>,
+          or through AutoMedia's local disconnect action (which calls Google's OAuth revoke endpoint
+          and deletes the local token file).
+        </li>
+        <li>
+          <strong>Deleting Local Data:</strong> You can delete all locally stored credentials,
+          publishing state, and analytics records at any time by removing
+          <code>config/credentials/token.json</code>, <code>data/state/publishing.db</code>,
+          <code>data/state/publish_history.json</code>, and <code>logs/publishing_audit.log</code>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>7. Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy or AutoMedia's data handling, contact:
+        <a href="mailto:akhil9808@gmail.com">akhil9808@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    AutoMedia YouTube Publisher &middot; <a href="./index.html">Home</a> &middot;
+    <a href="mailto:akhil9808@gmail.com">akhil9808@gmail.com</a>
+  </footer>
+</body>
+</html>
